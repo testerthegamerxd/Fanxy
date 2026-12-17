@@ -65,10 +65,10 @@ const navItems: NavItem[] = [
   { label: 'Extensions', icon: Puzzle, panel: 'extensions' },
 ];
 
-const quickLinks: { label: string; detail: string; icon: LucideIcon; tint: string; url: string }[] = [
+const quickLinks: { label: string; detail: string; icon: LucideIcon; tint: string; url?: string; panel?: Panel }[] = [
   { label: 'YouTube', detail: 'Watch something new', icon: Monitor, tint: 'red', url: 'https://youtube.com' },
   { label: 'Google', detail: 'Search the web', icon: Globe2, tint: 'blue', url: 'https://google.com' },
-  { label: 'Discord', detail: 'Catch up with friends', icon: MessageSquare, tint: 'violet', url: 'https://discord.com' },
+  { label: 'Discord', detail: 'Catch up with friends', icon: MessageSquare, tint: 'violet', panel: 'chat' },
   { label: 'GitHub', detail: 'Open your projects', icon: Terminal, tint: 'slate', url: 'https://github.com' },
 ];
 
@@ -243,7 +243,7 @@ function App() {
           {!sidebarOpen && <button className="floating-sidebar-button" type="button" onClick={() => setSidebarOpen(true)} aria-label="Open sidebar"><PanelLeftOpen size={18} /></button>}
           <div className="stage-grid" />
 
-          {activePanel === 'home' && <HomePanel engineLabel={engineLabel} engineDescription={engineDescription} extensionsCount={extensions.length} onNavigate={navigate} onOpenStore={() => setShowExtensionStore(true)} onOpenSettings={() => setShowSettings(true)} />}
+          {activePanel === 'home' && <HomePanel engineLabel={engineLabel} engineDescription={engineDescription} extensionsCount={extensions.length} onNavigate={navigate} onOpenPanel={setActivePanel} onOpenStore={() => setShowExtensionStore(true)} onOpenSettings={() => setShowSettings(true)} />}
           {activePanel === 'browse' && <BrowsePanel url={activeUrl} engineLabel={engineLabel} engine={engine} onBack={() => setActivePanel('home')} />}
           {activePanel === 'chat' && <ChatWorkspace user={user} onSignOut={signOut} />}
           {activePanel === 'extensions' && <ExtensionsPanel extensions={extensions} onOpenStore={() => setShowExtensionStore(true)} onRemove={removeExtension} />}
@@ -264,11 +264,12 @@ type HomePanelProps = {
   engineDescription: string;
   extensionsCount: number;
   onNavigate: (value: string) => void;
+  onOpenPanel: (panel: Panel) => void;
   onOpenStore: () => void;
   onOpenSettings: () => void;
 };
 
-function HomePanel({ engineLabel, engineDescription, extensionsCount, onNavigate, onOpenStore, onOpenSettings }: HomePanelProps) {
+function HomePanel({ engineLabel, engineDescription, extensionsCount, onNavigate, onOpenPanel, onOpenStore, onOpenSettings }: HomePanelProps) {
   const [search, setSearch] = useState<string>('');
 
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
@@ -292,7 +293,7 @@ function HomePanel({ engineLabel, engineDescription, extensionsCount, onNavigate
       <div className="quick-launch-grid">
         {quickLinks.map((link) => {
           const Icon = link.icon;
-          return <button className="quick-card" type="button" key={link.label} title={link.label} aria-label={`Open ${link.label}`} onClick={() => onNavigate(link.url)}><span className={`quick-icon ${link.tint}`}><Icon size={19} /></span><span className="quick-card-copy"><strong>{link.label}</strong><small>{link.detail}</small></span><ArrowUpRight className="quick-arrow" size={16} /></button>;
+          return <button className="quick-card" type="button" key={link.label} title={link.label} aria-label={`Open ${link.label}`} onClick={() => link.panel ? onOpenPanel(link.panel) : onNavigate(link.url ?? '')}><span className={`quick-icon ${link.tint}`}><Icon size={19} /></span><span className="quick-card-copy"><strong>{link.label}</strong><small>{link.detail}</small></span><ArrowUpRight className="quick-arrow" size={16} /></button>;
         })}
       </div>
 
