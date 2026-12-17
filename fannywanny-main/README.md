@@ -11,6 +11,8 @@ Fanny is a Vite/React browser workspace with Supabase chat, server moderation, a
 
 The browser app only uses the public Supabase anon key. Never put a service-role key or account password in a `VITE_` variable.
 
+The local `.env` file is Git-ignored and is not included in deployments. For a hosted site, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the hosting provider's environment-variable settings, then rebuild and redeploy. Vite reads these values when it starts/builds, so restart the dev server after changing `.env`.
+
 ## First administrator
 
 Create and sign in to the intended account through the app first. Then, as the project owner in the Supabase SQL editor, promote that account:

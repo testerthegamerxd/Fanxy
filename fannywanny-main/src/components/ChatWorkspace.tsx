@@ -477,7 +477,7 @@ export default function ChatWorkspace({ user, onSignOut }: Props) {
         <div className="chat-brand-mark"><AudioLines size={22} /></div>
         <span className="eyebrow"><span className="eyebrow-dot" />Fanny community</span>
         <h1>Connect your chat backend</h1>
-        <p>Chat, accounts, servers, moderation, and call signaling are powered by Supabase. Add the project URL and public anon key to this app's environment to continue.</p>
+        <p>Chat, accounts, servers, moderation, and call signaling are powered by Supabase. For local development, set these values in the .env file and restart Vite. For a deployed site, add them in the hosting provider’s environment settings and redeploy; connecting a Supabase project alone does not add them to the website.</p>
         <code>VITE_SUPABASE_URL<br />VITE_SUPABASE_ANON_KEY</code>
       </div>
     </section>;
